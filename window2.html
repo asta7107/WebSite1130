@@ -1,11 +1,22 @@
 <!DOCTYPE html>
 <html>
  <head>
-    <title></title>
-     <script></script>
+    <title>윈도우 제어</title>
+     <script>
+        let timerID = null;
+        function startTimer(time) {
+            timerID = setTimeout("load('http://www,naver.com')",time);
+            document.getElementById("link").title = "타이머 작동 시작...";
+        }
+        function cancelTimer() {
+              if(timerID != null) clearTimeout(timerID); 
+        }
+        function load () {window.location=url;}
+     </script>
  </head>
     <body>
-        
+        <img id="link" src="img1.png" onmouseover="startTimer(500)" 
+                                        onmouseout="cancelTimer()">
     </body>
 </html>
  
